@@ -4,6 +4,10 @@
 
 Press **`Cmd+P`** on macOS, **`Ctrl+P`** on Windows/Linux, or **Share → Print** on iOS to send any webpage, Word document, slides, or academic paper directly to your Kindle. No desktop drivers, no Calibre, no Python, and no cloud Send-to-Kindle needed.
 
+<p align="center">
+  <img src="docs/macos-print-dialog.png" alt="macOS Cmd+P Print Dialog with Kindle Scribe" width="680">
+</p>
+
 ![Before and after lossless PDF auto-cropping](docs/auto-crop-comparison.png)
 
 ## Features
