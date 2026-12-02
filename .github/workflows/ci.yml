@@ -1,0 +1,44 @@
+name: CI & Release
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-unknown-linux-musl
+
+      - name: Run unit tests
+        run: cargo test
+
+      - name: Build static ARM64 binary & KUAL package
+        run: |
+          chmod +x build.sh
+          ./build.sh aarch64-unknown-linux-musl
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: kindle-airprint-aarch64
+          path: |
+            build/kindle-airprint
+            build/kindle-airprint-kual.zip
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            build/kindle-airprint
+            build/kindle-airprint-kual.zip
